@@ -5,6 +5,7 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.fyc._4bootnote.common.Result;
 import com.fyc._4bootnote.entity.Note;
 import com.fyc._4bootnote.mapper.NoteMapper;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -25,9 +26,12 @@ public class NoteController {
     @Autowired
     private RedisTemplate<String, Object> redisTemplate;
 
-    // 新增
+    // 新增 — userId 从 Token 中取，前端不用传
     @PostMapping
-    public Result<String> addNote(@RequestBody @Valid Note note) {
+    public Result<String> addNote(@RequestBody @Valid Note note,
+                                  HttpServletRequest request) {
+        Long userId = (Long) request.getAttribute("userId");
+        note.setUserId(userId);
         noteMapper.insert(note);
         return Result.success("添加成功");
     }
@@ -74,9 +78,10 @@ public class NoteController {
         return Result.success("删除成功");
     }
 
-    // 按用户查询
-    @GetMapping("/user/{userId}")
-    public Result<List<Note>> getNotesByUser(@PathVariable Long userId) {
+    // 查询自己的笔记 — userId 从 Token 中取
+    @GetMapping("/my")
+    public Result<List<Note>> getMyNotes(HttpServletRequest request) {
+        Long userId = (Long) request.getAttribute("userId");
         LambdaQueryWrapper<Note> wrapper = new LambdaQueryWrapper<>();
         wrapper.eq(Note::getUserId, userId);
         List<Note> list = noteMapper.selectList(wrapper);

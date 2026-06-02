@@ -6,6 +6,7 @@ import com.fyc._4bootnote.dto.UserLoginDTO;
 import com.fyc._4bootnote.dto.UserRegisterDTO;
 import com.fyc._4bootnote.entity.User;
 import com.fyc._4bootnote.mapper.UserMapper;
+import com.fyc._4bootnote.util.JwtUtil;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -13,12 +14,18 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.HashMap;
+import java.util.Map;
+
 @RestController
 @RequestMapping("/api/user")
 public class UserController {
 
     @Autowired
     private UserMapper userMapper;
+
+    @Autowired
+    private JwtUtil jwtUtil;
 
     private final BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
 
@@ -41,7 +48,7 @@ public class UserController {
     }
 
     @PostMapping("/login")
-    public Result<Long> login(@RequestBody UserLoginDTO dto) {
+    public Result<Map<String, Object>> login(@RequestBody UserLoginDTO dto) {
         // 查用户
         LambdaQueryWrapper<User> wrapper = new LambdaQueryWrapper<>();
         wrapper.eq(User::getUsername, dto.getUsername());
@@ -56,6 +63,14 @@ public class UserController {
             return Result.error("密码错误");
         }
 
-        return Result.success(user.getId());
+        // 👇 核心改动：生成 JWT 返回
+        String token = jwtUtil.generateToken(user.getId(), user.getUsername());
+
+        Map<String, Object> data = new HashMap<>();
+        data.put("token", token);
+        data.put("userId", user.getId());
+        data.put("username", user.getUsername());
+
+        return Result.success(data);
     }
 }
