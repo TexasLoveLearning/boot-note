@@ -25,7 +25,7 @@ Content-Type: application/json
 ### 3️⃣ 加笔记
 POST http://localhost:8080/api/notes
 Content-Type: application/json
-Authorization: Bearer {{login.response.body.data.token}}
+Authorization: Bearer {{login.response.body.$.data.token}}
 
 {
   "title": "JWT 学习笔记",
@@ -34,16 +34,16 @@ Authorization: Bearer {{login.response.body.data.token}}
 
 ### 4️⃣ 查自己的笔记
 GET http://localhost:8080/api/notes/my
-Authorization: Bearer {{login.response.body.data.token}}
+Authorization: Bearer {{login.response.body.$.data.token}}
 
 ### 5️⃣ 查单个笔记
 GET http://localhost:8080/api/notes/1
-Authorization: Bearer {{login.response.body.data.token}}
+Authorization: Bearer {{login.response.body.$.data.token}}
 
 ### 6️⃣ 更新笔记
 PUT http://localhost:8080/api/notes/1
 Content-Type: application/json
-Authorization: Bearer {{login.response.body.data.token}}
+Authorization: Bearer {{login.response.body.$.data.token}}
 
 {
   "title": "JWT 学习笔记（更新版）",
@@ -52,7 +52,7 @@ Authorization: Bearer {{login.response.body.data.token}}
 
 ### 7️⃣ 删除笔记
 DELETE http://localhost:8080/api/notes/1
-Authorization: Bearer {{login.response.body.data.token}}
+Authorization: Bearer {{login.response.body.$.data.token}}
 
 ### ===== ⚠️ 异常场景 =====
 

@@ -3,6 +3,7 @@ package com.fyc._4bootnote.controller;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.fyc._4bootnote.common.Result;
+import com.fyc._4bootnote.dto.NoteCreateDTO;
 import com.fyc._4bootnote.entity.Note;
 import com.fyc._4bootnote.mapper.NoteMapper;
 import jakarta.servlet.http.HttpServletRequest;
@@ -28,10 +29,15 @@ public class NoteController {
 
     // 新增 — userId 从 Token 中取，前端不用传
     @PostMapping
-    public Result<String> addNote(@RequestBody @Valid Note note,
+    public Result<String> addNote(@RequestBody @Valid NoteCreateDTO dto,
                                   HttpServletRequest request) {
         Long userId = (Long) request.getAttribute("userId");
+
+        Note note = new Note();
+        note.setTitle(dto.getTitle());
+        note.setContent(dto.getContent());
         note.setUserId(userId);
+
         noteMapper.insert(note);
         return Result.success("添加成功");
     }

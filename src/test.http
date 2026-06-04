@@ -16,14 +16,14 @@ Content-Type: application/json
   "password": "123456"
 }
 
-### 3. 添加备忘录
+### 3️⃣ 加笔记（硬编码测试）
 POST http://localhost:8080/api/notes
 Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxIiwidXNlcm5hbWUiOiJ0ZXN0dXNlciIsImlhdCI6MTc4MDUzOTQ3NSwiZXhwIjoxNzgwNjI1ODc1fQ.MKpBuOXLTtDpspeCzMbVgqQSIBzKK99_jZm6545bpbI
 
 {
-  "userId": 1,
-  "title": "今天的学习",
-  "content": "完成了备忘录项目的开发"
+  "title": "测试",
+  "content": "硬编码 token 测试"
 }
 
 ### 4. 查所有备忘录（分页）
